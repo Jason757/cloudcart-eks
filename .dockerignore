@@ -1,0 +1,5 @@
+.git
+platform/.terraform
+workload/.terraform
+*.tfstate
+*.tfstate.*
