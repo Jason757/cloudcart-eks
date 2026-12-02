@@ -1,0 +1,1 @@
+This project involves containerizing CloudCart, an e-commerce storefront, using Docker and deploying it to Amazon EKS Auto Mode via Terraform. The deployment demonstrates serving the application from a public hostname, with all associated resources subsequently terminated through a Terraform teardown.
