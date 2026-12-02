@@ -36,3 +36,36 @@ resource "aws_ecr_repository" "cloudcart" {
     scan_on_push = true
   }
 }
+
+module "eks" {
+  source  = "terraform-aws-modules/eks/aws"
+  version = "21.30.2"
+
+  name               = local.cluster_name
+  kubernetes_version = "1.36"
+
+  endpoint_private_access = true
+  endpoint_public_access  = true
+  enable_cluster_creator_admin_permissions = true
+
+  compute_config = {
+    enabled    = true
+    node_pools = ["general-purpose"]
+  }
+
+  enable_auto_mode_block_storage_policy_v2 = true
+
+  vpc_id                   = module.vpc.vpc_id
+  subnet_ids               = module.vpc.private_subnets
+  control_plane_subnet_ids = module.vpc.private_subnets
+
+  enabled_log_types           = []
+  create_cloudwatch_log_group = false
+  encryption_config           = null
+  create_kms_key              = false
+  enable_irsa                 = false
+
+  tags = {
+    Environment = "learning"
+  }
+}
